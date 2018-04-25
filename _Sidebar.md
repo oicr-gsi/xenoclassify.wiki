@@ -1,5 +1,5 @@
-[[Home|1. Home]] 
+[[Home|Home]] 
 
-[[Installation|2. Installation]]
+[[Installation|Installation]]
 
-[[Commands and Options|3. Commands and Options]]
+[[Commands and Options|Commands and Options]]
