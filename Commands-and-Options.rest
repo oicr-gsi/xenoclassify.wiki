@@ -1,4 +1,5 @@
-This is XenoClassify's core command for classifying short-read sequences in xenograft samples. It takes two query-name sorted BAM files and creates output in BAM and FASTQ format.::
+This is XenoClassify's core command for classifying short-read sequences in xenograft samples. It takes two query-name sorted BAM files and creates output in BAM and FASTQ format.
+::
 
     python3.6 xenoclassify.py -H host-BAM -G graft-BAM -O output-directory [--fastq] 
     [--bam] [--prefix STRING] [-n INT] [-t INT] [-d INT] 
