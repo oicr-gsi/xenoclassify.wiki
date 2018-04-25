@@ -1,0 +1,14 @@
+    python3.6 xenoclassify.py -H host-BAM -G graft-BAM -O output-directory [--fastq] [--bam] [--prefix STRING] 
+    [-n INT] [-t INT] [-d INT] 
+
+This is XenoClassify's core command for classifying short-read sequences in xenograft samples. It takes two query-name sorted BAM files and is capable of creating BAM and FASTQ output.
+
+::
+
+    -H HOST-BAM, --host HOST-BAM       A BAM file created from aligning paired-end FASTQ data to the host reference
+                                       genome.
+    -G GRAFT-BAM, --graft GRAFT-BAM    A BAM file created from aligning paired-end FASTQ data to the graft
+                                       reference genome.
+    -O OUTPUT-DIRECTORY                The output directory in which output FASTQ and BAM files will be created.
+                                       The current working directory can be specified as the output directory using
+                                       “.”
