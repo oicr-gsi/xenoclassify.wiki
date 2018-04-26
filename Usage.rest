@@ -1,0 +1,44 @@
+To use XenoClassify, it is first necessary to align your paired-end FASTQ files to the host and graft reference genome using BWA-MEM. 
+::
+
+    bwa mem -M -t 8 graft_ref.fa read1.fastq read2.fastq | samtools view -Sb - > graft.bam
+    bwa mem -M -t 8 host_ref.fa read1.fastq read2.fastq | samtools view -Sb - > host.bam
+
+The two BAM files that are produced must then be sorted by query-name.
+
+::
+
+    samtools sort -n graft.bam -o graft_sorted.bam
+    samtools sort -n host.bam -o host_sorted.bam
+
+These BAM files serve as required inputs to XenoClassify and are specified using the -H tag and the -G tag. To classify your xenograft sample, the following command can be used. For more information regarding XenoClassify commands please see the [[Commands and Options|Commands and Options]] page.
+
+::
+    
+    python3.6 xenoclassify.py -H host_sorted.bam -G graft_sorted.bam -O output_dir/ -f -b > results.txt
+
+The output produced includes paired-end FASTQ and BAM files, along with classification results that are printed to stdout.
+
+::
+
+    Graft_1.fastq.gz
+    Graft_2.fastq.gz
+    Host_1.fastq.gz
+    Host_2.fastq.gz
+    Both_1.fastq.gz
+    Both_2.fastq.gz
+    Neither_1.fastq.gz
+    Neither_2.fastq.gz
+    output.bam
+
+The reads are separated by class and grouped accordingly into separate FASTQ files. The output bam is very similar to the human.bam file that was supplied as input to XenoClassify. The difference between the two is that reads in the output bam are suffixed with the optional tag “CL”, or “class”. This tag denotes the class to which the read belongs (‘graft”, “host”, “both” or “neither” in SAM format.
+
+::
+
+    HWI-D00331:211:C9WMDANXX:1:2311:15615:22184    83    chr6    33661742    60    125M
+    =    33661318    -549    CCTCACACTTCTGGGTGTCAGGAAAAATCCCACAGCAAACCCATGCGCCCCGAAGAACACGTGTGGTATCCCTGG
+    GCCTGTCGTGCAGTGATGCTGAGGAGGGGTGGAGTTGGGGAGACCCTGCC    @9/DGGD8.GD:.6DBEDGEGD7@/;7C/.D/E=;/9?@=BCE 
+    /A>BC//0GE0CF@GGDE0:111>D0<@BBGGF:/BGFF:EGGGGGGGGD@GGGGGGGGEG@@@1BFDFGGGGGDG@CBBBA    NM:i:0    MD:Z:125
+    AS:i:125    XS:i:0    CL:Z:graft
+
+
