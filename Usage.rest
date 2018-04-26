@@ -1,8 +1,16 @@
+==================
+ Align FASTQs
+==================
+
 To use XenoClassify, it is first necessary to align your paired-end FASTQ files to the host and graft reference genome using BWA-MEM. 
 ::
 
     bwa mem -M -t 8 graft_ref.fa read1.fastq read2.fastq | samtools view -Sb - > graft.bam
     bwa mem -M -t 8 host_ref.fa read1.fastq read2.fastq | samtools view -Sb - > host.bam
+
+==================
+ Sort BAMs
+==================
 
 The two BAM files that are produced must then be sorted by query-name.
 
@@ -10,6 +18,10 @@ The two BAM files that are produced must then be sorted by query-name.
 
     samtools sort -n graft.bam -o graft_sorted.bam
     samtools sort -n host.bam -o host_sorted.bam
+
+==================
+ Run XenoClassify
+==================
 
 These BAM files serve as required inputs to XenoClassify and are specified using the -H tag and the -G tag. To classify your xenograft sample, the following command can be used. For more information regarding XenoClassify commands please see the [[Commands and Options|Commands and Options]] page.
 
@@ -40,5 +52,3 @@ The reads are separated by class and grouped accordingly into separate FASTQ fil
     GCCTGTCGTGCAGTGATGCTGAGGAGGGGTGGAGTTGGGGAGACCCTGCC    @9/DGGD8.GD:.6DBEDGEGD7@/;7C/.D/E=;/9?@=BCE 
     /A>BC//0GE0CF@GGDE0:111>D0<@BBGGF:/BGFF:EGGGGGGGGD@GGGGGGGGEG@@@1BFDFGGGGGDG@CBBBA    NM:i:0    MD:Z:125
     AS:i:125    XS:i:0    CL:Z:graft
-
-
