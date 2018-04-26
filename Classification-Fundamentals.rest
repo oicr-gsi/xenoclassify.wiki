@@ -1,0 +1,1 @@
+XenoClassify classifies reads as either *host*, *graft*, *both*, or *neither*. It does so by extracting the alignment scores of the forward and reverse reads from the host.bam and graft.bam with the same query-name. It then assesses the alignment scores against a set of classification rules. The satisfied rule determines the class to which the set of reads belong. 
