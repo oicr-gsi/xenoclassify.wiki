@@ -5,3 +5,10 @@ To use XenoClassify, installation is as simple as cloning this Github repository
     cd xenoclassify/pipeline
 
 Developers who would like to contribute to XenoClassify can fork the repository using the "Fork" button at the top right of this page and submit a pull request for review.
+
+===============
+Dependencies
+===============
+
+XenoClassify is developed for Python 3.4.6 and uses the `Pysam
+<http://www.python.org/>`_ module which must be installed before using this tool.
